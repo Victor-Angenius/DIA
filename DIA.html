@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat Assistant</title>
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      color: white;
+      overflow: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem;
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    #chtl-inline-bot {
+      width: 90%;
+      height: 500px;
+      margin: 2rem auto;
+      border-radius: 20px;
+      box-shadow: 0px 0px 40px rgba(0, 200, 255, 0.6);
+      overflow: hidden;
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      animation: floatBox 6s ease-in-out infinite;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* Keyframes Animations */
+    @keyframes floatBox {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Particle Background Layer */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <!-- 3D Animated Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    🚀 AI Chat Assistant
+  </header>
+
+  <!-- Chatling Bot -->
+  <script>
+    window.chtlConfig = { chatbotId: "8377875669", display: "page_inline" }
+  </script>
+  <div id="chtl-inline-bot"></div>
+  <script async data-id="8377875669" data-display="page_inline" id="chtl-script" type="text/javascript"
+    src="https://chatling.ai/js/embed.js"></script>
+
+  <footer>
+    Made by Elvin and Victor | Interactive AI Experience
+  </footer>
+
+  <!-- Three.js for 3D Particles -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script>
+    const canvas = document.getElementById("bg-canvas");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    // Particle Geometry
+    const particles = new THREE.BufferGeometry();
+    const particleCount = 5000;
+    const posArray = new Float32Array(particleCount * 3);
+    for(let i=0; i<particleCount*3; i++){
+      posArray[i] = (Math.random() - 0.5) * 50;
+    }
+    particles.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+    // Material
+    const material = new THREE.PointsMaterial({
+      size: 0.02,
+      color: "#00c6ff"
+    });
+
+    // Points
+    const pointMesh = new THREE.Points(particles, material);
+    scene.add(pointMesh);
+
+    camera.position.z = 5;
+
+    function animate(){
+      requestAnimationFrame(animate);
+      pointMesh.rotation.y += 0.0008;
+      pointMesh.rotation.x += 0.0005;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
