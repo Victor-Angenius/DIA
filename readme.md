@@ -1,4 +1,4 @@
-# AI Chat Assistant DIA - Project Dokumentasi
+# AI Chat Assistant DIA
 Proyek ini merupakan aplikasi web interaktif **AI Chat Assistant** yang dikembangkan oleh tim sebagai bagian dari kompetisi kecerdasan buatan (**AI Competition**). Web ini menggabungkan visual imersif berbasis grafis 3D dengan agen kecerdasan buatan otonom yang responsif.
 ---## Fitur Utama* **Interactive 3D Particle Background**: Menggunakan pustaka grafis Three.js untuk menciptakan latar belakang partikel yang dinamis, bergerak, dan merespons perubahan ukuran layar (*responsive resize*).* **Integrated AI Chatbot**: Fitur obrolan AI pintar yang tersemat secara mulus (*inline widget*) ke dalam layout halaman web tanpa mengganggu visual utama.* **Modern & Glassmorphism UI**: Desain antarmuka gelap (*dark mode*) futuristik dengan efek bayangan neon biru dan *backdrop blur* (efek kaca transparan).
 ---## Arsitektur & Teknologi### 1. Front-End (Sisi Klien)* **HTML5 & CSS3**: Digunakan untuk menyusun struktur semantik halaman (`dia.html`) dan memberikan animasi transisi (*Keyframes Floating & FadeIn*).
